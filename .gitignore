@@ -1,0 +1,31 @@
+# Build output
+bin/
+obj/
+*.nupkg
+nupkg/
+
+# Tests and tooling
+TestResults/
+*.trx
+coverage*.json
+coverage*.xml
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+
+# Secrets
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated code from zspec2cs generate -o out/...
+out/
