@@ -1,5 +1,9 @@
 # zspec2cs
 
+> **This project now lives in the [Universal Refinement Machine](https://github.com/xagyg/universal-refinement-machine)
+> repo**, in its [`csharp/`](https://github.com/xagyg/universal-refinement-machine/tree/main/csharp) folder, alongside the
+> Python version and the shared examples and language reference. This repo is kept for reference.
+
 Give it a Z specification written in plain ASCII; it writes a C# program that
 implements it, and proves the program against the spec by testing every step.
 
