@@ -63,6 +63,18 @@ public class ParserEvalTests
     }
 
     [Fact]
+    public void NotEqualsIsSlashEqualsOnly()
+    {
+        Assert.True(Pred("x /= 2", new() { ["x"] = 1L }));
+        var e = Assert.Throws<ZSyntaxException>(() => Pred("x != 2", new() { ["x"] = 1L }));
+        Assert.Contains("'/='", e.Message);
+        // a '!' right after a name makes it an output: r!=x is r! = x
+        var p = new Parser(Lexer.Tokenize("r!=TRUE")).PredicateBlock();
+        Assert.Equal(Node.Rel("=", Node.Name("r!"), Node.Name("TRUE")), p);
+        Assert.True(Pred("r!=TRUE", new() { ["r!"] = true }));
+    }
+
+    [Fact]
     public void BirthdayBookStructure()
     {
         var spec = Spec.LoadFile(Paths.Example("birthday_book.z"));

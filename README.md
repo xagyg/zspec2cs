@@ -288,7 +288,7 @@ and `%% note:` for remarks to readers.
 |---|---|
 | logic | `and` `or` `not` `=>` `<=>` `true` `false` |
 | quantifiers | `forall x : S \| P @ Q`, `exists`, `exists1` |
-| relations | `=` `/=` (or `!=`) `<` `<=` `>` `>=` `in` `notin` `subseteq` `subset` |
+| relations | `=` `/=` `<` `<=` `>` `>=` `in` `notin` `subseteq` `subset` |
 | sets | `{}` `{a, b}` `{x : S \| P @ e}` `union` (`\/`) `inter` (`/\`) `\` `#` `P` `P1` `F` `F1` `a .. b` `cross` |
 | numbers | `N` `N1` `Z` `+` `-` `*` `div` `mod` `max` `min` |
 | functions & relations | `<->` `-->` `-+>` `>->` `>+>` `-->>` `>->>` `\|->` `dom` `ran` `f(x)` `R~` `R(\| S \|)` `++` (override) `<\|` `<-\|` `\|>` `\|>>` |
@@ -298,6 +298,10 @@ and `%% note:` for remarks to readers.
 | decorations | `x'` after, `x?` input, `x!` output |
 
 A quantifier's body stops at the end of its line; put it in parentheses to span lines.
+
+Not-equals is `/=` only. `!=` is rejected with a hint to use `/=`, because a `!` right
+after a name makes it an output: `r!=x` reads as `r! = x` (output `r!` equals `x`),
+not as "r is not x".
 
 ## What the checker can and can't tell you
 

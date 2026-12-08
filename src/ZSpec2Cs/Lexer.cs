@@ -28,14 +28,14 @@ public static class Lexer
     static readonly string[] Operators = new[]
     {
         "::=", "==", "<=>", "=>", "-->>", ">->>", ">+>", "-+>", "-->", ">->", "<->",
-        "|->", "<-|", "|>>", "<|", "|>", "++", "..", "<=", ">=", "/=", "!=", "(|", "|)",
+        "|->", "<-|", "|>>", "<|", "|>", "++", "..", "<=", ">=", "/=", "(|", "|)",
         "\\/", "/\\", "<>", "{", "}", "(", ")", "[", "]", ",", ":", ";", "@", "|",
         "=", "<", ">", "+", "-", "*", "#", "\\", "^", "~",
     }.OrderByDescending(o => o.Length).ToArray();
 
     static readonly Dictionary<string, string> Aliases = new()
     {
-        ["\\/"] = "union", ["/\\"] = "inter", ["!="] = "/=",
+        ["\\/"] = "union", ["/\\"] = "inter",
     };
 
     static readonly Regex IdentRe = new(@"\G[A-Za-z_][A-Za-z0-9_]*['?!]?");
@@ -98,7 +98,13 @@ public static class Lexer
                 }
                 string? op = Operators.FirstOrDefault(o => string.CompareOrdinal(line, i, o, 0, o.Length) == 0);
                 if (op == null)
+                {
+                    // '!=' is not Z: a trailing '!' belongs to a name (r! is an output), so
+                    // only '/=' means not-equals. "r!=x" is r! = x; "r != x" lands here.
+                    if (c == '!' && i + 1 < line.Length && line[i + 1] == '=')
+                        throw new ZSyntaxException($"line {ln}: '!=' is not Z; write '/=' for not-equals (a '!' right after a name makes it an output, so 'r!=x' means r! = x)");
                     throw new ZSyntaxException($"line {ln}: unexpected character '{c}'");
+                }
                 string val = Aliases.GetValueOrDefault(op, op);
                 toks.Add(new Tok(Keywords.Contains(val) ? TokKind.Kw : TokKind.Op, val, ln));
                 i += op.Length;
